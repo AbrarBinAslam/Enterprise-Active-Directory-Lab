@@ -1,30 +1,34 @@
+<div align="center">
+
 # Enterprise Active Directory Lab
 
 ### Understanding Enterprise Active Directory from Administration to Attack Detection
 
----
+A practical, enterprise-focused guide to Active Directory architecture, authentication, administration, and attack detection.
 
-<p align="center">
+![Level](https://img.shields.io/badge/Level-Beginner%20to%20Intermediate-blue)
+![Focus](https://img.shields.io/badge/Focus-Enterprise%20Identity%20Security-informational)
+![Hands--on](https://img.shields.io/badge/Hands--on%20Labs-Yes-success)
+![Interview Prep](https://img.shields.io/badge/Interview%20Preparation-Yes-success)
+![Updated](https://img.shields.io/badge/Updated-July%202026-lightgrey)
 
-# Haris Trust
-
-### *Guarding Digital Trust.*
-
-**Enterprise Identity Security Portfolio**
-
-</p>
+</div>
 
 ---
 
-## Repository Information
+## Navigation
 
-| Category | Details |
-|----------|---------|
-| Level | Beginner → Intermediate |
-| Reading Time | 30–45 Minutes |
-| Hands-on Lab | Yes |
-| Enterprise Focus | Yes |
-| Interview Preparation | Yes |
+[Introduction](#introduction) ·
+[Learning Objectives](#learning-objectives) ·
+[Skills Covered](#skills-covered) ·
+[Repository Structure](#repository-structure) ·
+[Learning Roadmap](#learning-roadmap) ·
+[Labs](#labs) ·
+[Documentation](#documentation) ·
+[Interview Preparation](#interview-preparation) ·
+[References](#references) ·
+[Related Repositories](#related-repositories) ·
+[Author](#author)
 
 ---
 
@@ -32,152 +36,49 @@
 
 Microsoft Active Directory (AD) is the identity backbone of countless enterprise environments. It provides centralized authentication, authorization, and identity management for users, computers, servers, and applications across an organization.
 
-Whether you're pursuing a career in Identity & Access Management (IAM), Security Operations (SOC), Blue Team, Incident Response, or System Administration, understanding Active Directory is essential. It is one of the most frequently targeted technologies during enterprise cyberattacks because compromising identity often leads to full control of an organization's infrastructure.
+Whether you're pursuing a career in Identity & Access Management (IAM), Security Operations (SOC), Blue Team, Incident Response, or System Administration, understanding Active Directory is essential. It is one of the most frequently targeted technologies during enterprise cyberattacks, because compromising identity often leads to full control of an organization's infrastructure.
 
-This repository teaches Active Directory from first principles, explains how it operates inside real enterprise environments, demonstrates how attackers abuse common misconfigurations, and explores the defensive strategies security teams use to protect enterprise identities. By the end, you'll understand not only how Active Directory works, but why it remains one of the most critical technologies in modern cybersecurity.
+This repository teaches Active Directory from first principles, explains how it operates inside real enterprise environments, demonstrates how attackers abuse common misconfigurations, and explores the defensive strategies security teams use to protect enterprise identities.
 
----
+### Why This Matters
 
-# Learning Objectives
+Nearly every large organization relies on Active Directory — healthcare, banking, government, manufacturing, retail, universities, and cloud-hybrid environments all depend on it as their identity backbone.
 
-After completing this repository, you should be able to:
+Enterprise IAM teams use it to manage user accounts, service accounts, computer accounts, group memberships, password policies, privileged accounts, access reviews, and the full Joiner-Mover-Leaver (JML) lifecycle. Without Active Directory, enterprise identity management becomes significantly more difficult to operate at scale.
 
-- Explain what Active Directory is
-- Understand how enterprise authentication works
-- Identify core AD components
-- Understand organizational units and delegation
-- Explain Group Policy basics
-- Understand authentication using Kerberos
-- Explain LDAP
-- Understand privilege levels
-- Recognize common AD attack paths
-- Describe enterprise security best practices
-- Discuss Active Directory confidently during interviews
+### Core Concepts
 
----
+**What is Active Directory?**
 
-# Why This Matters
+Active Directory is Microsoft's directory service — effectively the organization's identity database. It stores users, computers, groups, printers, servers, security policies, and organizational structure. Instead of every application managing users independently, applications trust Active Directory for authentication.
 
-Nearly every large organization relies on Active Directory.
+**Domain**
 
-Examples include:
+A Domain is a security boundary (e.g., `company.com`). Employees, servers, workstations, security groups, and organizational units all belong to the domain.
 
-- Healthcare
-- Banking
-- Government
-- Manufacturing
-- Retail
-- Universities
-- Cloud hybrid environments
+**Domain Controller (DC)**
 
-Enterprise IAM teams manage:
+The server responsible for authenticating users, storing the AD database, enforcing policies, replicating changes, and processing logons. Without Domain Controllers, enterprise authentication stops functioning — large enterprises deploy multiple DCs for redundancy.
 
-- User accounts
-- Service accounts
-- Computer accounts
-- Group memberships
-- Password policies
-- Privileged accounts
-- Access reviews
-- Joiner-Mover-Leaver lifecycle
+**Forest**
 
-Without Active Directory, enterprise identity management becomes significantly more difficult.
-
----
-
-# Core Concepts
-
-## What is Active Directory?
-
-Active Directory is Microsoft's directory service.
-
-Think of it as the organization's identity database.
-
-It stores:
-
-- Users
-- Computers
-- Groups
-- Printers
-- Servers
-- Security policies
-- Organizational structure
-
-Instead of every application managing users independently, applications trust Active Directory for authentication.
-
----
-
-## Domain
-
-A Domain is a security boundary.
-
-Example:
-
-```
-company.com
-```
-
-Inside the domain exist:
-
-- Employees
-- Servers
-- Workstations
-- Security Groups
-- Organizational Units
-
-All identities belong to the domain.
-
----
-
-## Domain Controller (DC)
-
-A Domain Controller is the server responsible for:
-
-- Authenticating users
-- Storing Active Directory database
-- Enforcing policies
-- Replicating changes
-- Processing logons
-
-Without Domain Controllers, enterprise authentication stops functioning.
-
-Large enterprises usually deploy multiple Domain Controllers for redundancy.
-
----
-
-## Forest
-
-A Forest is the highest-level Active Directory container.
-
-It can contain multiple domains.
-
-Example:
+The highest-level AD container, capable of holding multiple domains:
 
 ```
 Forest
-
 ├── company.com
 ├── europe.company.com
 └── asia.company.com
 ```
 
-The Forest shares:
+A Forest shares a common schema, Global Catalog, and trust relationships across its domains.
 
-- Schema
-- Global Catalog
-- Trust relationships
+**Organizational Units (OU)**
 
----
-
-## Organizational Units (OU)
-
-Organizational Units organize resources.
-
-Example:
+OUs organize resources for easier administration, policy inheritance, and delegated administration:
 
 ```
 Company
-
 ├── HR
 ├── Finance
 ├── IT
@@ -185,171 +86,126 @@ Company
 └── Contractors
 ```
 
-Benefits:
+**Users, Groups, and Computers**
 
-- Easier administration
-- Policy inheritance
-- Delegated administration
-- Better organization
+Every employee receives a username, password, Security Identifier (SID), group memberships, and permissions. Groups simplify permission management by following Role-Based Access Control (RBAC) — a user is added to a security group, and the group is assigned folder or resource permissions, rather than assigning permissions per user. Every domain-joined computer (workstation, server, laptop) also has its own identity and authenticates to the domain.
 
----
+**Group Policy (GPO)**
 
-## Users
+Group Policy automatically configures systems at scale — password policy, screen lock, firewall rules, USB restrictions, software deployment, Windows Update, and security settings. Large enterprises may manage thousands of devices through GPO alone.
 
-Every employee receives:
+**Authentication: Kerberos, LDAP, and NTLM**
 
-- Username
-- Password
-- SID
-- Group memberships
-- Permissions
+Active Directory primarily uses **Kerberos** for modern authentication, with **LDAP** for directory queries and **NTLM** retained only for legacy compatibility.
 
-Example:
-
-```
-haris.trust
+```mermaid
+flowchart LR
+    A[User Logon] --> B[Domain Controller]
+    B --> C[Ticket Granting Ticket - TGT]
+    C --> D[Service Ticket]
+    D --> E[Application Access]
 ```
 
----
+Kerberos avoids repeatedly transmitting passwords across the network by exchanging tickets instead. **LDAP** (Lightweight Directory Access Protocol) is what applications use to search users, validate identities, retrieve group membership, and query directory information — most enterprise applications integrate with AD through LDAP.
 
-## Groups
+### Enterprise Perspective
 
-Groups simplify permission management.
-
-Instead of assigning permissions individually:
-
-```
-Finance Team
-
-↓
-
-Finance Security Group
-
-↓
-
-Folder Permissions
-```
-
-This follows Role-Based Access Control (RBAC).
+Active Directory supports HR onboarding, employee offboarding, password resets, MFA integration, identity governance, Privileged Access Management, file permissions, email authentication, VPN authentication, remote desktop access, and certificate services. It is the backbone of enterprise identity — nearly every other identity or security tool in an organization ultimately trusts or synchronizes with it.
 
 ---
 
-## Computers
+## Learning Objectives
 
-Every domain-joined computer also has an identity.
+After completing this repository, you should be able to:
 
-Examples:
-
-- Workstations
-- Servers
-- Laptops
-
-Each computer authenticates to the domain.
-
----
-
-## Group Policy (GPO)
-
-Group Policy automatically configures systems.
-
-Examples:
-
-- Password policy
-- Screen lock
-- Firewall
-- USB restrictions
-- Software deployment
-- Windows Update
-- Security settings
-
-Large enterprises may manage thousands of devices using GPO.
+- Explain what Active Directory is and why it remains central to enterprise identity.
+- Understand how enterprise authentication works end to end.
+- Identify core AD components: domains, forests, domain controllers, and OUs.
+- Understand organizational units and administrative delegation.
+- Explain Group Policy fundamentals.
+- Understand authentication using Kerberos.
+- Explain LDAP and its role in application integration.
+- Understand privilege levels and tiered administration.
+- Recognize common AD attack paths.
+- Describe enterprise security best practices for AD.
+- Discuss Active Directory confidently during interviews.
 
 ---
 
-## Authentication
+## Skills Covered
 
-Active Directory primarily uses:
-
-- Kerberos
-- LDAP
-- NTLM (legacy)
-
-Modern enterprises prefer Kerberos.
+| Domain | Skills |
+|---|---|
+| AD Architecture | Domains, forests, domain controllers, OUs, schema, Global Catalog |
+| Identity Objects | Users, computers, groups, service accounts, SIDs |
+| Authentication Protocols | Kerberos ticketing (TGT/service tickets), LDAP, NTLM (legacy) |
+| Policy & Administration | Group Policy Objects (GPO), delegation, tiered administration |
+| Attack Techniques | Password spraying, Kerberoasting, Pass-the-Hash, Golden/Silver Ticket, LDAP enumeration, privilege escalation |
+| Defense & Governance | Least Privilege, MFA, LAPS, PAM, secure delegation, administrative workstations |
+| Enterprise Tooling Awareness | Microsoft Sentinel, Splunk, QRadar, Sumo Logic, Exabeam, Microsoft Entra ID, SailPoint, CyberArk |
+| Professional Readiness | Hands-on domain build, interview-style Q&A across skill levels |
 
 ---
 
-## Kerberos
+## Repository Structure
 
-Kerberos provides secure authentication.
+Single-file repository — all content, documentation, and the lab live in this README.
 
-Simplified process:
+---
 
-```
-User
+## Learning Roadmap
 
-↓
+This repository is the second stage of the Haris Trust Enterprise Identity Security Portfolio, building directly on the attack concepts introduced in Identity Attack Lab.
 
-Domain Controller
-
-↓
-
-Ticket Granting Ticket (TGT)
-
-↓
-
-Service Ticket
-
-↓
-
-Application Access
+```mermaid
+flowchart TD
+    A[Identity Attack Lab — Complete] --> B[Enterprise Active Directory Lab — Current]
+    B --> C[Microsoft Entra ID Security Lab — Next]
+    C --> D[Identity Governance and Administration]
+    D --> E[Privileged Access Management Lab]
+    E --> F[Zero Trust Architecture]
 ```
 
-Passwords are not repeatedly transmitted across the network.
+Full descriptions and status for each stage are listed in [Related Repositories](#related-repositories).
 
 ---
 
-## LDAP
+## Labs
 
-LDAP stands for:
+### Lab 1 — Build and Administer an Active Directory Domain
 
-Lightweight Directory Access Protocol.
+**Objective**
 
-Applications use LDAP to:
+Explore Active Directory administration hands-on using a Windows Server lab environment.
 
-- Search users
-- Validate identities
-- Retrieve group membership
-- Query directory information
+**Tasks**
 
-Many enterprise applications integrate using LDAP.
+1. Install Active Directory Domain Services (AD DS).
+2. Promote a server to Domain Controller.
+3. Create a new domain.
+4. Create Organizational Units.
+5. Create users.
+6. Create groups.
+7. Add users to groups.
+8. Join a Windows client to the domain.
+9. Apply a password policy.
+10. Configure a Group Policy Object.
+11. Test authentication from the joined client.
+12. Review Event Viewer logs for the authentication events generated.
 
----
+**Expected Outcome**
 
-# Enterprise Perspective
-
-Active Directory supports:
-
-- HR onboarding
-- Employee offboarding
-- Password resets
-- MFA integration
-- Identity governance
-- Privileged Access Management
-- File permissions
-- Email authentication
-- VPN authentication
-- Remote desktop access
-- Certificate services
-
-It is the backbone of enterprise identity.
+A working understanding of the complete lifecycle of identity creation and management inside Active Directory — from provisioning a domain through to reviewing the authentication events it produces, which is the same lifecycle referenced throughout the [Documentation](#documentation) section below.
 
 ---
 
-# Detection & Defense
+## Documentation
 
-## Common Attacks
+### Detection & Defense
 
-Attackers commonly target:
+**Common Attacks**
+
+Attackers commonly target Active Directory through:
 
 - Password spraying
 - Kerberoasting
@@ -359,131 +215,35 @@ Attackers commonly target:
 - LDAP enumeration
 - Privilege escalation
 - Misconfigured Group Policy
-- Weak delegation
+- Weak or excessive delegation
 - Stale privileged accounts
 
----
+> For a detailed breakdown of password spraying, Kerberoasting, Pass-the-Hash, and Golden/Silver Ticket mechanics, see the companion repository [Identity Attack Lab](#related-repositories).
 
-## Defensive Controls
+**Defensive Controls**
 
-Organizations should implement:
+Organizations should implement Least Privilege, Multi-Factor Authentication, Tiered Administration, Privileged Access Management, strong password policy, LAPS (Local Administrator Password Solution), continuous monitoring, regular auditing, secure delegation, and dedicated administrative workstations.
 
-- Least Privilege
-- Multi-Factor Authentication
-- Tiered Administration
-- Privileged Access Management
-- Strong password policy
-- LAPS
-- Continuous monitoring
-- Regular auditing
-- Secure delegation
-- Administrative workstations
+**Monitoring**
 
----
+```mermaid
+flowchart LR
+    A[Authentication / Directory Event] --> B{Anomalous?}
+    B -->|Yes| C[SIEM Correlation]
+    C --> D[Alert and Investigation]
+    D --> E[Response: Disable, Reset, or Isolate]
+    B -->|No| F[Standard Access Granted]
+```
 
-## Monitoring
+Security teams monitor account lockouts, failed logins, new administrator accounts, group membership changes, service account misuse, password resets, GPO modifications, privilege escalation attempts, and Kerberos authentication failures. Enterprise SIEM platforms — Microsoft Sentinel, Splunk, QRadar, Sumo Logic, and Exabeam — correlate these directory and authentication events into prioritized incidents.
 
-Security teams monitor:
+### From the Field
 
-- Account lockouts
-- Failed logins
-- New administrator accounts
-- Group membership changes
-- Service account misuse
-- Password resets
-- GPO modifications
-- Privilege escalation
-- Kerberos failures
+In enterprise environments, Active Directory is rarely managed in isolation. Identity teams commonly work alongside Microsoft Entra ID, SailPoint, CyberArk, Delinea, ServiceNow, Microsoft Defender, Sentinel, Exchange, SCCM, and Intune.
 
-Useful SIEM platforms include:
+A typical Joiner-Mover-Leaver (JML) process involves creating identities in Active Directory, assigning groups based on job role, synchronizing identities to Microsoft Entra ID, provisioning application access through IAM platforms, and enforcing security policies using Group Policy and privileged access controls. Understanding these integrations is critical for modern Identity Security professionals.
 
-- Microsoft Sentinel
-- Splunk
-- QRadar
-- Sumo Logic
-- Exabeam
-
----
-
-# Hands-on Lab
-
-## Objective
-
-Explore Active Directory administration using a Windows Server lab.
-
-Suggested Tasks:
-
-1. Install Active Directory Domain Services (AD DS)
-2. Promote a server to Domain Controller
-3. Create a new domain
-4. Create Organizational Units
-5. Create users
-6. Create groups
-7. Add users to groups
-8. Join a Windows client to the domain
-9. Apply a password policy
-10. Configure a Group Policy Object
-11. Test authentication
-12. Review Event Viewer logs
-
-Expected Outcome:
-
-Understand the complete lifecycle of identity creation and management inside Active Directory.
-
----
-
-# Interview Questions
-
-### What is Active Directory?
-
-### What is a Domain Controller?
-
-### Difference between Domain and Forest?
-
-### What is LDAP?
-
-### Explain Kerberos.
-
-### What is a Group Policy?
-
-### What are Organizational Units?
-
-### Difference between Security Group and Distribution Group?
-
-### What is a Service Account?
-
-### Why is Least Privilege important?
-
-### Explain password spraying.
-
-### What logs would you monitor after a suspected compromise?
-
----
-
-# From the Field
-
-In enterprise environments, Active Directory is rarely managed in isolation.
-
-Identity teams commonly work with:
-
-- Microsoft Entra ID
-- SailPoint
-- CyberArk
-- Delinea
-- ServiceNow
-- Microsoft Defender
-- Sentinel
-- Exchange
-- SCCM
-- Intune
-
-A typical Joiner-Mover-Leaver (JML) process involves creating identities in Active Directory, assigning groups based on job role, synchronizing identities to Microsoft Entra ID, provisioning application access through IAM platforms, and enforcing security policies using Group Policy and privileged access controls.
-
-Understanding these integrations is critical for modern Identity Security professionals.
-
----
-
-# Key Takeaways
+### Key Takeaways
 
 - Active Directory is the backbone of enterprise identity.
 - Every user, computer, and group has an identity.
@@ -496,48 +256,65 @@ Understanding these integrations is critical for modern Identity Security profes
 
 ---
 
-# References
+## Interview Preparation
 
-Microsoft Learn
+### Beginner
 
-Windows Server Documentation
+- What is Active Directory? *(see [What is Active Directory?](#core-concepts))*
+- What is a Domain Controller? *(see [Core Concepts](#core-concepts))*
+- What is the difference between a Domain and a Forest? *(see [Core Concepts](#core-concepts))*
+- What is LDAP?
+- What are Organizational Units?
 
-MITRE ATT&CK
+### Intermediate
 
-Microsoft Security Baselines
+- Explain Kerberos authentication end to end. *(see [Core Concepts](#core-concepts))*
+- What is a Group Policy Object, and how is it applied?
+- What is the difference between a Security Group and a Distribution Group?
+- What is a service account, and why is it a common attack target? *(see [Common Attacks](#detection--defense))*
+- Explain password spraying. *(see [Common Attacks](#detection--defense))*
 
-Microsoft Active Directory Documentation
+### Enterprise
+
+- Why is Least Privilege important in an AD environment? *(see [Defensive Controls](#detection--defense))*
+- What logs would you monitor after a suspected AD compromise? *(see [Monitoring](#detection--defense))*
+- How does tiered administration reduce the blast radius of a compromised credential?
+- How does Active Directory integrate with Microsoft Entra ID in a hybrid identity model? *(see [From the Field](#documentation))*
+- How would you detect Kerberoasting or a Golden Ticket attack in a SIEM?
 
 ---
 
-# Next Repository
+## References
 
-➡️ Repository #3
-
-Microsoft-Entra-ID-Lab
-
-Learn how modern cloud identity extends beyond traditional Active Directory, covering Microsoft Entra ID, Conditional Access, Identity Protection, Hybrid Identity, MFA, SSO, and Zero Trust.
+- Microsoft Learn
+- Windows Server Documentation
+- MITRE ATT&CK
+- Microsoft Security Baselines
+- Microsoft Active Directory Documentation
 
 ---
 
-## Revision List (Version 1.1+)
+## Related Repositories
 
-Future improvements:
+| Repository | Description | Status |
+|---|---|---|
+| Identity Attack Lab | Identity attack fundamentals and enterprise defense | Complete |
+| Enterprise Active Directory Lab | Active Directory architecture, administration, and attack detection (this repository) | Current |
+| Microsoft Entra ID Security Lab | Cloud identity, Conditional Access, hybrid identity security | Next |
+| Identity Governance and Administration | JML, access reviews, SoD, entitlement management | Planned |
+| Privileged Access Management Lab | PAM architecture, JIT/JEA, credential vaulting | Planned |
+| Zero Trust Architecture | Zero Trust principles applied across identity, device, and network | Planned |
 
-- Add enterprise architecture diagrams
-- Add Active Directory object hierarchy diagram
-- Add Kerberos authentication flow diagram
-- Add LDAP query examples
-- Add PowerShell administration examples
-- Add Event ID reference table
-- Add attack-to-detection mapping
-- Add MITRE ATT&CK mappings
-- Add Sigma detection examples
-- Add Microsoft Sentinel KQL queries
-- Add Splunk SPL searches
-- Add AD lab screenshots
-- Add BloodHound introduction
-- Add delegation examples
-- Add trust relationship diagrams
-- Add hybrid identity architecture
-  
+---
+
+## Author
+
+<div align="center">
+
+**Haris Trust**
+*Guarding Digital Trust.*
+
+Enterprise Identity Security Portfolio
+
+</div>
+
